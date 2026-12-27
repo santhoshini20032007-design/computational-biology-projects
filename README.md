@@ -1,35 +1,36 @@
-# Project 04: Biological Data Visualization using Python
+# Project 05: Bioinformatics Data Integration using Python
 
-> **Simulated educational data.** All values were computer-generated for learning. They are not experimental results and support no biological conclusion.
+> **Simulated educational data.** The expression values are invented. They are **not** real patient or experimental data. Gene symbols are real human genes used only as familiar examples, so the up or down directions say nothing about their real behaviour.
 
 ## Objective
-Visualize biological measurements using Python, Pandas and Matplotlib.
+Integrate gene expression information with gene annotation information.
 
-## Dataset
-`data/biological_measurements.csv` has 18 samples: 3 groups (Control, Treatment_A, Treatment_B) with 6 replicates each.
-
-| Column | Meaning |
-|---|---|
-| sample_id | Unique sample label |
-| group | Experimental group (hypothetical) |
-| replicate | Replicate number within the group |
-| protein_concentration_ug_ml | Protein concentration (µg/mL) |
-| enzyme_activity_u_ml | Enzyme activity (U/mL) |
-| data_type | Always `simulated` |
+## Datasets
+- `data/gene_expression.csv`: 10 genes, 3 control and 3 treated values (arbitrary units, assumed already normalized).
+- `data/gene_annotations.csv`: gene name, chromosome and a short, simplified function for each gene.
 
 ## Workflow
-1. Load and validate the data (columns, missing or non-numeric values, negative values, duplicates, group names, replicate count).
-2. Calculate the mean and sample standard deviation (SD) for each group.
-3. Draw bar charts with error bars and boxplots.
-4. Export the summary table.
+1. Load both files and check columns, missing values, duplicate gene symbols and numeric values.
+2. Merge on `gene_symbol` (one-to-one).
+3. Calculate control and treated means (both must be above zero).
+4. Calculate `log2FC = log2(treated mean / control mean)`.
+5. Sort by absolute log2FC and export.
+
+## Reading log2 fold change
+| log2FC | Meaning |
+|---|---|
+| +1 | treated mean is 2 times the control mean |
+| 0 | no change |
+| -1 | treated mean is half the control mean |
 
 ## Folder structure
 ```
-project-04-biological-data-visualization/
+project-05-bioinformatics-data-integration/
 ├── README.md
 ├── requirements.txt
-├── data/biological_measurements.csv
-├── scripts/visualize_data.py
+├── data/gene_expression.csv
+├── data/gene_annotations.csv
+├── scripts/integrate_gene_data.py
 └── results/
 ```
 
@@ -38,7 +39,7 @@ project-04-biological-data-visualization/
 Requires Python 3.10 or newer. Run these from the repository folder.
 
 ```bash
-cd project-04-biological-data-visualization
+cd project-05-bioinformatics-data-integration
 python -m venv .venv
 # Windows:
 .venv\Scripts\activate
@@ -50,27 +51,17 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-python scripts/visualize_data.py
+python scripts/integrate_gene_data.py
 ```
 
-## Outputs (in `results/`)
-| File | Content |
-|---|---|
-| summary_statistics.csv | n, mean, SD per group and measurement |
-| bar_protein_concentration_ug_ml.png | Mean ± SD, protein |
-| bar_enzyme_activity_u_ml.png | Mean ± SD, enzyme activity |
-| boxplot_protein_concentration_ug_ml.png | Spread of protein values |
-| boxplot_enzyme_activity_u_ml.png | Spread of enzyme values |
+## Output
+`results/integrated_gene_data.csv`: expression values, annotations, group means, log2 fold change and direction, sorted by size of change.
 
-![Protein bar chart](results/bar_protein_concentration_ug_ml.png)
-![Enzyme boxplot](results/boxplot_enzyme_activity_u_ml.png)
-
-## How to read the charts
-- **Error bars** show ±1 SD (spread of replicates), not standard error or a confidence interval.
-- **Boxplot:** the middle line is the median, the box covers the middle 50% of values, and each dot is one sample.
+## Error handling
+The script stops with a clear message for a missing file or column, missing or non-numeric values, duplicate genes, genes without annotation, or a group mean of zero. Annotations without expression data give a warning.
 
 ## Limitations
-The data are simulated and the sample size is small. No statistical significance test is performed, so differences between bars must not be called significant.
+This is not a differential expression analysis: there are no p-values or multiple-testing correction. Real RNA-seq count data need proper normalization and tools such as DESeq2 or edgeR.
 
 ## Skills practised
-Pandas grouping, descriptive statistics, Matplotlib plotting, input validation.
+Data merging, validation, fold change calculation, sorting and CSV export with Pandas.

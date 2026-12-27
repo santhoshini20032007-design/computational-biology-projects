@@ -1,0 +1,11 @@
+gene_symbol,gene_name,chromosome,biological_function
+TP53,tumor protein p53,17,Cell cycle control and DNA damage response
+BRCA1,BRCA1 DNA repair associated,17,DNA repair
+EGFR,epidermal growth factor receptor,7,Growth factor signalling
+MYC,MYC proto-oncogene bHLH transcription factor,8,Transcription regulation
+GAPDH,glyceraldehyde-3-phosphate dehydrogenase,12,Glycolysis
+ACTB,actin beta,7,Cytoskeleton
+CDKN1A,cyclin dependent kinase inhibitor 1A,6,Cell cycle arrest
+CCND1,cyclin D1,11,Cell cycle progression
+VEGFA,vascular endothelial growth factor A,6,Angiogenesis
+PTEN,phosphatase and tensin homolog,10,PI3K/AKT pathway inhibition
