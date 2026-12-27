@@ -15,7 +15,7 @@ I use this GitHub space to document reproducible learning projects, practice sci
 ## Technical learning
 
 **Programming & data:** Python, Pandas, NumPy, Matplotlib  
-**Bioinformatics resources and tools:** NCBI, UniProt, PDB, BLAST, Clustal Omega, MEGA, InterProScan, Pfam, STRING, KEGG  
+**Bioinformatics resources and tools:** NCBI, UniProt, PDB, BLAST, Clustal Omega, MEGA, InterProScan, Pfam, STRING, KEGG , cytoscapes 
 **Laboratory learning:** DNA extraction, agarose gel electrophoresis, SDS-PAGE, ELISA and chromatography
 
 *These are learning and practice areas; the list does not imply expert-level proficiency in every tool or independent operation of every laboratory method.*
