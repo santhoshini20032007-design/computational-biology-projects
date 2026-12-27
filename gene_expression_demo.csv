@@ -1,0 +1,9 @@
+gene,control_rep1,control_rep2,control_rep3,treatment_rep1,treatment_rep2,treatment_rep3
+EGFR,12,11,13,24,22,25
+MKI67,8,9,8,20,19,21
+BAX,15,14,16,28,27,29
+BCL2,22,21,23,11,12,10
+TP53,18,17,19,25,24,26
+VEGFA,7,8,7,18,17,19
+MYC,20,19,21,31,29,32
+CDH1,25,24,26,13,14,12
