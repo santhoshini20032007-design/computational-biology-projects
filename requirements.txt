@@ -1,2 +1,1 @@
-pandas
-matplotlib
+# No external packages required; uses Python standard library.

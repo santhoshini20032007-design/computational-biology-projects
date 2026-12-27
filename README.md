@@ -1,38 +1,24 @@
-# Computational Biology — First Practical Project
+# DNA Sequence Analysis using Python
 
-## What this project does
-Loads a small illustrative gene-expression table, calculates average expression
-for control and treatment groups, calculates log2 fold change, saves a summary
-CSV file, and creates a plot.
+Project 2 in a beginner Computational Biology portfolio.
 
-**Data note:** The supplied numbers are simulated for learning. They are not
-real patient data, experimental results, or evidence about these genes.
+## What it does
+- Reads a single DNA sequence from FASTA format
+- Counts A, T, G and C
+- Calculates sequence length and GC content
+- Generates the reverse-complement sequence
+- Saves a text report in `results/`
 
-## Project structure
-- `data/` — input CSV dataset
-- `scripts/` — Python analysis script
-- `results/` — generated outputs appear here after running the script
-
-## What you need
-Python 3, pandas, and matplotlib.
-
-Install the libraries:
+## Run
+From this project folder:
 ```bash
-python -m pip install pandas matplotlib
+python scripts/dna_analysis.py
 ```
 
-Run from the project folder:
-```bash
-python scripts/analyse_expression.py
-```
+## Data note
+`data/sample_sequence.fasta` is an illustrative learning sequence, not patient data or a validated biological result.
 
-## What to inspect
-1. Open `results/gene_expression_summary.csv`.
-2. Open `results/gene_expression_log2fc.png`.
-3. A positive log2 fold change means the treatment-group mean is higher
-   in this illustrative dataset; a negative value means it is lower.
+## Learning objectives
+Practice FASTA input, nucleotide composition, GC-content calculation and reverse-complement logic.
 
-## Learning note
-This is a descriptive practice exercise only. It does not perform statistical
-significance testing, differential-expression modelling, or clinical analysis.
-Those are later topics.
+This is an AI-assisted educational project. Review, run, understand and modify the code before presenting it as your own work.
