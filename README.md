@@ -1,19 +1,48 @@
-# Computational Biology Projects
+# Santhoshini Kalimuthu | Biotechnology & Computational Biology
 
-A practical learning portfolio covering Python-based sequence analysis, gene-expression data handling, biological data visualization and bioinformatics data integration.
+B.Sc. Biotechnology student building practical skills at the intersection of **molecular biology, bioinformatics and computational biology**.
 
-> Data note: Projects 01, 04 and 05 include simulated educational datasets. They are not patient samples or experimental results and must not be used for clinical or biological conclusions.
+I use this GitHub space to document reproducible learning projects, practice scientific data analysis and steadily develop research-oriented technical skills.
 
-## Project index
+## Areas of interest
 
-1. [Gene Expression Analysis](project-01-gene-expression-analysis/README.md) — Pandas, group means, log2 fold change and plotting.
-2. [DNA Sequence Analysis](project-02-dna-sequence-analysis/README.md) — FASTA parsing, nucleotide counts, GC content and reverse complement.
-3. [Protein Sequence Analysis](project-03-protein-sequence-analysis/README.md) — amino-acid composition and approximate molecular-weight estimation.
-4. [Biological Data Visualization](project-04-biological-data-visualization/README.md) — descriptive statistics, standard deviation, bar charts and boxplots.
-5. [Bioinformatics Data Integration](project-05-bioinformatics-data-integration/README.md) — data validation, table merging, log2 fold change and CSV export.
+- Bioinformatics and computational biology
+- Molecular biology and cancer biology
+- Gene-expression analysis and functional genomics
+- Biological data visualization and scientific communication
+- Wet-lab methods alongside computational analysis
 
-Each project contains its own README, data, scripts, results output location and dependency list. Run the commands in each project README.
+## Technical learning
 
-## Reproducibility
+**Programming & data:** Python, Pandas, NumPy, Matplotlib  
+**Bioinformatics resources and tools:** NCBI, UniProt, PDB, BLAST, Clustal Omega, MEGA, InterProScan, Pfam, STRING, KEGG  
+**Laboratory learning:** DNA extraction, agarose gel electrophoresis, SDS-PAGE, ELISA and chromatography
 
-Install Python 3.10 or newer. Create a virtual environment if desired, then install dependencies from the project's requirements.txt. Run each script and inspect its outputs before presenting the project. Simulated values must never be described as real experimental findings.
+*These are learning and practice areas; the list does not imply expert-level proficiency in every tool or independent operation of every laboratory method.*
+
+## Selected project portfolio
+
+| Project | What it practices |
+|---|---|
+| [Gene Expression Analysis](project-01-gene-expression-analysis/README.md) | Group means, log2 fold change and plotting |
+| [DNA Sequence Analysis](project-02-dna-sequence-analysis/README.md) | FASTA handling, nucleotide composition, GC content and reverse complement |
+| [Protein Sequence Analysis](project-03-protein-sequence-analysis/README.md) | Amino-acid composition and approximate molecular-weight estimation |
+| [Biological Data Visualization](project-04-biological-data-visualization/README.md) | Descriptive statistics, standard deviation, charts and boxplots |
+| [Bioinformatics Data Integration](project-05-bioinformatics-data-integration/README.md) | Table integration, data handling and CSV export |
+| [Drug Prediction Practice](https://github.com/santhoshini20032007-design/bioinformatics-drug-prediction) | Bioinformatics learning repository |
+
+**Data transparency:** Some portfolio exercises use simulated educational datasets. They are clearly identified in their project documentation and are not clinical data or experimental findings.
+
+## Research records
+
+- [Integrated Bioinformatics Identification of Hub Genes Associated with Breast Cancer Progression](https://doi.org/10.5281/zenodo.20440828) — Zenodo research record.
+- [Pan-Cancer Integrated Bioinformatics Analysis](https://doi.org/10.5281/zenodo.20734929) — Zenodo research record.
+
+These are openly available Zenodo records; they should not be interpreted as peer-reviewed journal publications.
+
+## Current direction
+
+I am strengthening my foundations through hands-on coding, biological interpretation, reproducible workflows and careful documentation. My goal is to become capable of understanding not only how to run an analysis, but also why each step is performed and how to evaluate its limitations.
+
+---
+*Open to constructive feedback, learning collaborations and beginner-friendly contributions in biotechnology and bioinformatics.*
