@@ -29,7 +29,7 @@ I use this GitHub space to document reproducible learning projects, practice sci
 | [Protein Sequence Analysis](project-03-protein-sequence-analysis/README.md) | Amino-acid composition and approximate molecular-weight estimation |
 | [Biological Data Visualization](project-04-biological-data-visualization/README.md) | Descriptive statistics, standard deviation, charts and boxplots |
 | [Bioinformatics Data Integration](project-05-bioinformatics-data-integration/README.md) | Table integration, data handling and CSV export |
-| [Drug Prediction Practice](https://github.com/santhoshini20032007-design/bioinformatics-drug-prediction) | Bioinformatics learning repository |
+| [Synthetic Machine-Learning Demonstration](https://github.com/santhoshini20032007-design/bioinformatics-drug-prediction) | Random-data ML workflow; not a biological drug-prediction model |
 
 **Data transparency:** Some portfolio exercises use simulated educational datasets. They are clearly identified in their project documentation and are not clinical data or experimental findings.
 
