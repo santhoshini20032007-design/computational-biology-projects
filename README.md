@@ -1,24 +1,24 @@
-# DNA Sequence Analysis using Python
+# Protein Sequence Analysis using Python
 
-Project 2 in a beginner Computational Biology portfolio.
+Project 3 in a Computational Biology learning portfolio.
 
-## What it does
-- Reads a single DNA sequence from FASTA format
-- Counts A, T, G and C
-- Calculates sequence length and GC content
-- Generates the reverse-complement sequence
-- Saves a text report in `results/`
+## Features
+- Reads a protein sequence from FASTA format
+- Calculates sequence length
+- Counts the 20 standard amino acids
+- Calculates amino-acid composition percentages
+- Estimates protein molecular weight using average residue masses
+- Saves a text report and amino-acid composition CSV
 
 ## Run
-From this project folder:
 ```bash
-python scripts/dna_analysis.py
+python scripts/protein_analysis.py
 ```
 
 ## Data note
-`data/sample_sequence.fasta` is an illustrative learning sequence, not patient data or a validated biological result.
+The FASTA file contains a short illustrative protein sequence for coding practice. It is not a validated protein record or clinical result. Replace it with a verified sequence and cite its accession before making biological interpretations.
 
 ## Learning objectives
-Practice FASTA input, nucleotide composition, GC-content calculation and reverse-complement logic.
+Practice protein FASTA parsing, amino-acid composition, frequency tables and approximate molecular-weight calculation.
 
 This is an AI-assisted educational project. Review, run, understand and modify the code before presenting it as your own work.

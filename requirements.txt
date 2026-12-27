@@ -1,1 +1,1 @@
-# No external packages required; uses Python standard library.
+# Uses Python standard library only; no external packages required.
