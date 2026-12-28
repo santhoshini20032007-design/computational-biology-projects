@@ -52,7 +52,7 @@ is_cancer <- grepl("^Cancer\\b", sample_title, ignore.case = TRUE)
 tissue <- ifelse(is_cancer, "Cancer", ifelse(is_normal, "Normal", NA_character_))
 
 # GEO titles encode patient identifiers such as BC0043N and BC0043T.
-pair_id <- sub(".*\\b(BC[0-9]+)[NT]$", "\\1", sample_title, perl = TRUE)
+pair_id <- sub(".*(BC[0-9]+)[NT]$", "\\1", sample_title, perl = TRUE)
 valid_pair <- !is.na(tissue) & grepl("^BC[0-9]+$", pair_id)
 if (!all(valid_pair)) {
   bad <- sample_title[!valid_pair]
