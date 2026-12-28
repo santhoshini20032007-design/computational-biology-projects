@@ -1,0 +1,199 @@
+---
+title: "Integrated Breast Cancer Bioinformatics Research Report"
+subtitle: "GSE15852 and GSE42568: independent-cohort analysis"
+author: "Research portfolio report"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+required_packages <- c("knitr", "rmarkdown", "ggplot2")
+missing <- required_packages[!vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing)) {
+  stop("Install these packages before rendering: ", paste(missing, collapse = ", "))
+}
+input_dir <- "input"
+output_dir <- "results"
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
+
+required_files <- c(
+  "GSE15852_differential_expression_all_genes.csv",
+  "GSE42568_differential_expression_all_genes.csv",
+  "cross_cohort_gene_comparison.csv",
+  "candidate_genes_primary.csv",
+  "candidate_genes_exploratory.csv",
+  "primary_higher_GO_BP.csv",
+  "primary_higher_KEGG.csv",
+  "primary_lower_GO_BP.csv",
+  "primary_lower_KEGG.csv",
+  "exploratory_higher_GO_BP.csv",
+  "exploratory_higher_KEGG.csv",
+  "exploratory_lower_GO_BP.csv",
+  "exploratory_lower_KEGG.csv"
+)
+missing_files <- required_files[!file.exists(file.path(input_dir, required_files))]
+if (length(missing_files)) {
+  stop(
+    "Required upstream outputs are missing from input/: ",
+    paste(missing_files, collapse = ", "),
+    ". See input/README.md. No report with invented findings will be generated."
+  )
+}
+
+read_input <- function(name) {
+  read.csv(file.path(input_dir, name), stringsAsFactors = FALSE, check.names = FALSE)
+}
+de_15852 <- read_input("GSE15852_differential_expression_all_genes.csv")
+de_42568 <- read_input("GSE42568_differential_expression_all_genes.csv")
+cross <- read_input("cross_cohort_gene_comparison.csv")
+primary <- read_input("candidate_genes_primary.csv")
+exploratory <- read_input("candidate_genes_exploratory.csv")
+
+required_de <- c("gene_symbol", "logFC", "adj.P.Val")
+if (!all(required_de %in% names(de_15852)) || !all(required_de %in% names(de_42568))) {
+  stop("Differential-expression inputs must contain gene_symbol, logFC and adj.P.Val.")
+}
+required_cross <- c("gene_symbol", "logFC_GSE15852", "logFC_GSE42568",
+                    "FDR_GSE15852", "FDR_GSE42568", "direction_agreement")
+if (!all(required_cross %in% names(cross))) {
+  stop("Cross-cohort input does not contain the expected Project 08 columns.")
+}
+go_kegg_names <- required_files[grepl("_(GO_BP|KEGG)\\.csv$", required_files)]
+enrichment <- setNames(lapply(go_kegg_names, read_input), go_kegg_names)
+```
+
+# Abstract
+
+**Background:** Breast cancer is molecularly heterogeneous. Comparing independent gene-expression cohorts can help assess whether observed expression patterns are reproducible across datasets.
+
+**Objective:** To analyse breast tumour-associated gene-expression differences in two independent public microarray cohorts and explore functional annotations of genes with consistent expression direction.
+
+**Methods:** GSE15852 was analysed using a paired design and GSE42568 using an unpaired design. Differential expression was assessed with limma and Benjamini–Hochberg false-discovery-rate correction. Gene-level results were compared by gene symbol. GO Biological Process and KEGG over-representation analyses were performed using the candidate-gene sets and a measured-gene background.
+
+**Results:** [Insert only verified results after reviewing the generated tables. Report sample counts, numbers of genes tested, FDR threshold, candidate counts, and enrichment terms with adjusted p-values.]
+
+**Conclusion:** [Write a conclusion supported by the executed analyses. Do not infer causality, pathway activation, diagnostic performance or clinical utility from these analyses alone.]
+
+# Introduction
+
+Describe breast cancer molecular heterogeneity, the value of independent cohort analysis, and the rationale for functional interpretation. Support all biological background statements with appropriate primary literature and authoritative reviews.
+
+# Materials and Methods
+
+## Cohort 1: GSE15852
+
+GSE15852 is a paired breast tumour and adjacent-normal tissue microarray cohort using the Affymetrix GPL96 platform. Report the final sample and pair counts confirmed by the executed Project 06 metadata checks.
+
+## Cohort 2: GSE42568
+
+GSE42568 is an independent breast cancer microarray cohort using GPL570. Report tumour and normal sample counts confirmed by the executed Project 07 metadata checks. This cohort is analysed with an unpaired design.
+
+## Differential-expression analysis
+
+Describe the exact transformations, annotation package versions, gene-level summarization, limma design matrices, contrasts, empirical Bayes procedure and BH correction used in the executed scripts. Confirm these details against the final scripts and session information before submission.
+
+## Cross-cohort comparison
+
+Gene-level estimates are joined by gene symbol. Report directional agreement and FDR evidence separately for each cohort. This comparison is descriptive and is not a formal meta-analysis.
+
+## Functional enrichment
+
+GO Biological Process and KEGG over-representation analyses use the mapped genes represented in the cross-cohort comparison as the background universe. Report the candidate definition, direction-specific list sizes, enrichment method and adjusted p-values. Enrichment does not establish pathway activation.
+
+# Results
+
+## Cohort-level differential expression
+
+```{r}
+cat("GSE15852 genes in result table:", nrow(de_15852), "\n")
+cat("GSE42568 genes in result table:", nrow(de_42568), "\n")
+cat("Shared gene symbols:", nrow(cross), "\n")
+```
+
+These counts describe the supplied output tables. They are not a substitute for checking sample metadata, analysis logs and quality-control decisions.
+
+## Cross-cohort candidate genes
+
+```{r}
+knitr::kable(
+  head(cross[order(cross$FDR_GSE15852, cross$FDR_GSE42568), ], 20),
+  caption = "Top rows from the cross-cohort comparison, ordered by cohort-specific FDR"
+)
+```
+
+## Candidate-set sizes
+
+```{r}
+data.frame(
+  candidate_set = c("Stringent: significant in both, same direction",
+                    "Exploratory: significant in at least one, same direction"),
+  number_of_genes = c(nrow(primary), nrow(exploratory))
+) |> knitr::kable()
+```
+
+## GO and KEGG enrichment
+
+The following tables are loaded directly from Project 09 output files. Interpret adjusted p-values and gene overlap, not pathway names alone.
+
+```{r}
+for (nm in names(enrichment)) {
+  cat("\n### ", nm, "\n")
+  x <- enrichment[[nm]]
+  if (nrow(x) == 0) {
+    cat("No terms were returned for this candidate set.\n")
+  } else {
+    show_cols <- intersect(c("ID", "Description", "GeneRatio", "BgRatio",
+                             "p.adjust", "qvalue", "Count"), names(x))
+    print(knitr::kable(head(x[order(x$p.adjust), show_cols, drop = FALSE], 10)))
+  }
+}
+```
+
+# Discussion
+
+Discuss only results supported by the supplied output files. Address:
+
+- Which expression changes showed consistent direction across cohorts?
+- Did statistical significance agree between cohorts?
+- Which functional annotations were enriched after multiple-testing correction?
+- Were results dominated by a small number of genes or broad gene sets?
+- How might cohort size, tissue definitions, platform differences and sample heterogeneity affect agreement?
+- Which observations are suitable for future experimental follow-up?
+
+# Limitations
+
+The cohorts use different platforms and study designs. Processed Series Matrix data do not replace raw-data quality control. Adjacent-normal and normal breast tissues may differ in collection and biological context. Cross-cohort direction agreement is not clinical validation. Over-representation analysis is dependent on candidate selection and the background universe. STRING associations may be predicted or indirect. No causal, diagnostic, prognostic or therapeutic claims can be made from this workflow alone.
+
+# Reproducibility checklist
+
+- [ ] Confirm GEO accession, platform and sample annotations.
+- [ ] Confirm all upstream scripts completed without errors.
+- [ ] Inspect sample metadata and analysis logs.
+- [ ] Review all-gene differential-expression tables.
+- [ ] Confirm candidate-selection rules and FDR thresholds.
+- [ ] Review enrichment tables and mapping rates.
+- [ ] Record R and package versions.
+- [ ] Verify all figures and tables against source CSV files.
+- [ ] Add complete citations for the original cohort studies.
+- [ ] Have the final scientific interpretation reviewed before submission.
+
+# References
+
+1. NCBI Gene Expression Omnibus. GSE15852. https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15852
+2. NCBI Gene Expression Omnibus. GSE42568. https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42568
+3. Ritchie ME, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. *Nucleic Acids Research*. 2015;43(7):e47. https://doi.org/10.1093/nar/gkv007
+4. Yu G, et al. clusterProfiler: an R package for comparing biological themes among gene clusters. *OMICS*. 2012;16(5):284–287. https://doi.org/10.1089/omi.2011.0118
+5. Kanehisa M, et al. KEGG: integrating viruses and cellular organisms. *Nucleic Acids Research*. 2021;49(D1):D545–D551. https://doi.org/10.1093/nar/gkaa970
+6. Szklarczyk D, et al. The STRING database in 2023. *Nucleic Acids Research*. 2023;51(D1):D638–D646. https://doi.org/10.1093/nar/gkac1000
+
+# Session information
+
+```{r}
+sessionInfo()
+```
