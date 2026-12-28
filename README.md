@@ -29,6 +29,7 @@ I use this GitHub space to document reproducible learning projects, practice sci
 | [Protein Sequence Analysis](project-03-protein-sequence-analysis/README.md) | Amino-acid composition and approximate molecular-weight estimation |
 | [Biological Data Visualization](project-04-biological-data-visualization/README.md) | Descriptive statistics, standard deviation, charts and boxplots |
 | [Bioinformatics Data Integration](project-05-bioinformatics-data-integration/README.md) | Table integration, data handling and CSV export |
+| [Real Breast Cancer Dataset Analysis](project-06-real-data-breast-cancer/README.md) | Paired GEO GSE15852 microarray analysis using limma and FDR correction |
 | [Paired Breast Cancer Gene-Expression Analysis](project-06-gse15852-paired-expression/README.md) | Real GEO GSE15852 data, paired limma analysis and FDR correction |
 | [Synthetic Machine-Learning Demonstration](https://github.com/santhoshini20032007-design/bioinformatics-drug-prediction) | Random-data ML workflow; not a biological drug-prediction model |
 
