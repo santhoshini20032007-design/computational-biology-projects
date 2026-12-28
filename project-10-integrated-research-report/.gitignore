@@ -1,0 +1,6 @@
+input/*
+!input/README.md
+results/
+.Rhistory
+.RData
+.Rproj.user/
