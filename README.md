@@ -32,6 +32,7 @@ I use this GitHub space to document reproducible learning projects, practice sci
 | [Paired Breast Cancer Gene-Expression Analysis](project-06-real-data-breast-cancer/README.md) | Real GEO GSE15852 data, paired limma analysis and FDR correction |
 | [Independent Breast Cancer Cohort Validation](project-07-independent-validation-gse42568/README.md) | Separate-cohort GEO GSE42568 analysis; unpaired limma and FDR correction |
 | [Cross-Cohort Gene-Level Comparison](project-08-cross-cohort-validation/README.md) | Compare shared genes and effect directions across GSE15852 and GSE42568 |
+| [Functional Enrichment Analysis](project-09-functional-enrichment/README.md) | GO Biological Process, KEGG pathways and STRING interaction exploration |
 | [Synthetic Machine-Learning Demonstration](https://github.com/santhoshini20032007-design/bioinformatics-drug-prediction) | Random-data ML workflow; not a biological drug-prediction model |
 
 **Data transparency:** Some portfolio exercises use simulated educational datasets. They are clearly identified in their project documentation and are not clinical data or experimental findings.
