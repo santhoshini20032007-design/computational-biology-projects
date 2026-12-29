@@ -29,7 +29,8 @@ jobs:
 
       - name: Run paired GSE15852 analysis
         run: |
-          Rscript project-06-real-data-breast-cancer/analysis.R
+          cd project-06-real-data-breast-cancer
+          Rscript analysis.R
 
       - name: Upload analysis outputs
         if: always()
