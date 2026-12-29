@@ -14,8 +14,8 @@ I use this GitHub space to document reproducible learning projects, practice sci
 
 ## Technical learning
 
-**Programming & data:** Python, Pandas, NumPy, Matplotlib  
-**Bioinformatics resources and tools:** NCBI, UniProt, PDB, BLAST, Clustal Omega, MEGA, InterProScan, Pfam, STRING, KEGG , cytoscapes 
+**Programming & data:** Python, R, Pandas, NumPy, Matplotlib  
+**Bioinformatics resources and tools:** NCBI, UniProt, PDB, BLAST, Clustal Omega, MEGA, InterProScan, Pfam, STRING, KEGG, Cytoscape  
 **Laboratory learning:** DNA extraction, agarose gel electrophoresis, SDS-PAGE, ELISA and chromatography
 
 *These are learning and practice areas; the list does not imply expert-level proficiency in every tool or independent operation of every laboratory method.*
@@ -34,6 +34,7 @@ I use this GitHub space to document reproducible learning projects, practice sci
 | [Cross-Cohort Gene-Level Comparison](project-08-cross-cohort-validation/README.md) | Compare shared genes and effect directions across GSE15852 and GSE42568 |
 | [Functional Enrichment Analysis](project-09-functional-enrichment/README.md) | GO Biological Process, KEGG pathways and STRING interaction exploration |
 | [Integrated Research Report](project-10-integrated-research-report/README.md) | Manuscript-ready R Markdown framework integrating Projects 06–09 |
+| [RNA-seq Differential Expression Analysis](project-11-rnaseq-differential-expression/README.md) | Simulated count data, DESeq2 modelling, FDR correction and QC visualisation |
 | [Synthetic Machine-Learning Demonstration](https://github.com/santhoshini20032007-design/bioinformatics-drug-prediction) | Random-data ML workflow; not a biological drug-prediction model |
 
 **Data transparency:** Some portfolio exercises use simulated educational datasets. They are clearly identified in their project documentation and are not clinical data or experimental findings.
