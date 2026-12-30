@@ -36,6 +36,7 @@ I use this GitHub space to document reproducible learning projects, practice sci
 | [Integrated Research Report](project-10-integrated-research-report/README.md) | Manuscript-ready R Markdown framework integrating Projects 06–09 |
 | [RNA-seq Differential Expression Analysis](project-11-rnaseq-differential-expression/README.md) | Simulated count data, DESeq2 modelling, FDR correction and QC visualisation |
 | [In-silico PCR Primer Design](project-12-in-silico-primer-design/README.md) | Primer3 design, primer Tm/GC evaluation and predicted amplicon screening |
+| [Protein 3D Structure Analysis](project-13-protein-structure-analysis/README.md) | PDB/mmCIF parsing, C-alpha distance/contact maps and structural summaries |
 | [Synthetic Machine-Learning Demonstration](https://github.com/santhoshini20032007-design/bioinformatics-drug-prediction) | Random-data ML workflow; not a biological drug-prediction model |
 
 **Data transparency:** Some portfolio exercises use simulated educational datasets. They are clearly identified in their project documentation and are not clinical data or experimental findings.
