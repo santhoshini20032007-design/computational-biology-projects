@@ -31,7 +31,7 @@ out_dir <- "results"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 message("Downloading GEO GSE15852 Series Matrix...")
-gse_list <- getGEO("GSE15852", GSEMatrix = TRUE, getGPL = FALSE)
+gse_list <- getGEO("GSE15852", GSEMatrix = TRUE, getGPL = FALSE, returnType = "ExpressionSet")
 if (length(gse_list) != 1L) {
   stop("Expected one GPL96 ExpressionSet for GSE15852; inspect the GEO series before proceeding.")
 }
