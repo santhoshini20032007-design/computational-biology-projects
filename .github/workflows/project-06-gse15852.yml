@@ -2,6 +2,11 @@ name: Project 06 - GSE15852 paired differential expression
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/project-06-gse15852.yml'
+      - 'project-06-real-data-breast-cancer/analysis.R'
 
 permissions:
   contents: read
