@@ -39,6 +39,7 @@ I use this GitHub space to document reproducible learning projects, practice sci
 | [Protein 3D Structure Analysis](project-13-protein-structure-analysis/README.md) | PDB/mmCIF parsing, C-alpha distance/contact maps and structural summaries |
 | [Protein–Protein Interaction Network Analysis](project-14-ppi-network-analysis/README.md) | STRING network parsing, centrality metrics and PPI visualisation |
 | [Comparative Genomics and Multiple Sequence Alignment](project-15-comparative-genomics-msa/README.md) | FASTA validation, MUSCLE alignment and conservation profiling |
+| [RNA-seq Quality Control and Exploratory Data Analysis](project-16-rnaseq-qc-eda/README.md) | Raw count-matrix QC, sample correlations and PCA visualisation |
 | [Synthetic Machine-Learning Demonstration](https://github.com/santhoshini20032007-design/bioinformatics-drug-prediction) | Random-data ML workflow; not a biological drug-prediction model |
 
 **Data transparency:** Some portfolio exercises use simulated educational datasets. They are clearly identified in their project documentation and are not clinical data or experimental findings.
